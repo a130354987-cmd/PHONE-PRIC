@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>小穎二手機 - 專業線上回估</title>
+    <style>
+        body { font-family: "Microsoft JhengHei", sans-serif; padding: 15px; background-color: #f4f6f9; color: #333; }
+        .container { max-width: 700px; margin: auto; background: white; padding: 25px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); border-top: 12px solid #d32f2f; }
+        h2 { text-align: center; color: #d32f2f; margin-bottom: 20px; }
+        .form-group { margin-bottom: 15px; padding: 12px; background: #fff; border: 1px solid #e0e0e0; border-radius: 12px; }
+        label { display: block; margin-bottom: 8px; font-weight: bold; color: #444; }
+        select { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 8px; font-size: 16px; background-color: #fafafa; }
+        .grid-options { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+        .opt-item { background: #fff; border: 1px solid #ddd; padding: 10px; border-radius: 8px; font-size: 14px; display: flex; align-items: center; cursor: pointer; }
+        .opt-item input { margin-right: 10px; transform: scale(1.2); }
+        .result-box { margin-top: 25px; padding: 20px; background: #fff8f1; border-radius: 15px; text-align: center; border: 2px solid #ff9800; }
+        .price { font-size: 44px; color: #d32f2f; font-weight: bold; margin: 5px 0; }
+        .notice { font-size: 12px; color: #777; text-align: left; background: #fdfdfd; padding: 15px; border-radius: 8px; margin-top: 15px; border-left: 5px solid #d32f2f; }
+        .footer { text-align: center; margin-top: 20px; font-size: 18px; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>📱 小穎二手機 專業線上估價</h2>
+    
+    <div class="form-group">
+        <label>1. 選擇 iPhone 型號與容量</label>
+        <select id="model" onchange="calculatePrice()">
+            <option value="0">--- 請點擊選擇型號 ---</option>
+            <optgroup label="iPhone 15 系列">
+                <option value="19500" data-lcd="10500" data-frame="4200">iPhone 15 Pro Max 512G</option>
+                <option value="18000" data-lcd="10500" data-frame="4200">iPhone 15 Pro Max 256G</option>
+                <option value="14500" data-lcd="9500" data-frame="4100">iPhone 15 Pro 256G</option>
+                <option value="14000" data-lcd="9500" data-frame="4100">iPhone 15 Pro 128G</option>
+                <option value="11500" data-lcd="7500" data-frame="3600">iPhone 15 256G</option>
+                <option value="10500" data-lcd="7500" data-frame="3600">iPhone 15 128G</option>
+            </optgroup>
+            <optgroup label="iPhone 14 系列">
+                <option value="13500" data-lcd="9300" data-frame="3400">iPhone 14 Pro Max 256G</option>
+                <option value="13000" data-lcd="9300" data-frame="3400">iPhone 14 Pro Max 128G</option>
+                <option value="10000" data-lcd="7800" data-frame="3400">iPhone 14 Pro 256G</option>
+                <option value="9500" data-lcd="7800" data-frame="3400">iPhone 14 Pro 128G</option>
+                <option value="8500" data-lcd="5400" data-frame="2850">iPhone 14 256G</option>
+                <option value="8000" data-lcd="5400" data-frame="2850">iPhone 14 128G</option>
+            </optgroup>
+            <optgroup label="iPhone 13 系列">
+                <option value="9000" data-lcd="6200" data-frame="3200">iPhone 13 Pro Max 256G</option>
+                <option value="8500" data-lcd="6200" data-frame="3200">iPhone 13 Pro Max 128G</option>
+                <option value="7500" data-lcd="5700" data-frame="3200">iPhone 13 Pro 256G</option>
+                <option value="7000" data-lcd="5700" data-frame="3200">iPhone 13 Pro 128G</option>
+                <option value="6000" data-lcd="4600" data-frame="2800">iPhone 13 256G</option>
+                <option value="5500" data-lcd="4600" data-frame="2800">iPhone 13 128G</option>
+            </optgroup>
+            <optgroup label="iPhone 12 系列">
+                <option value="7500" data-lcd="5900" data-frame="3100">iPhone 12 Pro Max 256G</option>
+                <option value="7000" data-lcd="5900" data-frame="3100">iPhone 12 Pro Max 128G</option>
+                <option value="6000" data-lcd="3700" data-frame="2700">iPhone 12 Pro 256G</option>
+                <option value="5500" data-lcd="3700" data-frame="2700">iPhone 12 Pro 128G</option>
+                <option value="5500" data-lcd="3700" data-frame="2600">iPhone 12 256G</option>
+                <option value="5000" data-lcd="3700" data-frame="2600">iPhone 12 128G</option>
+            </optgroup>
+            <optgroup label="iPhone 11 系列">
+                <option value="4500" data-lcd="4300" data-frame="2900">iPhone 11 Pro Max 256G</option>
+                <option value="4000" data-lcd="3900" data-frame="2900">iPhone 11 Pro 128G</option>
+                <option value="4500" data-lcd="3900" data-frame="2900">iPhone 11 Pro 256G</option>
+                <option value="4000" data-lcd="2500" data-frame="2600">iPhone 11 256G</option>
+                <option value="3500" data-lcd="2500" data-frame="2600">iPhone 11 128G</option>
+                <option value="3000" data-lcd="2500" data-frame="2600">iPhone 11 64G</option>
+            </optgroup>
+        </select>
+    </div>
+
+    <!-- 損壞項目 -->
+    <div class="form-group">
+        <label>2. 狀況勾選 (未勾選不扣費)</label>
+        <div class="grid-options">
+            <label class="opt-item"><input type="checkbox" id="lcd_scratch" onchange="calculatePrice()"> 螢幕明顯刮痕 (-1000)</label>
+            <label class="opt-item"><input type="checkbox" id="lcd_broken" onchange="calculatePrice()"> 液晶損壞/破裂 (依壓屏扣除)</label>
+            <label class="opt-item"><input type="checkbox" id="bat_low" onchange="calculatePrice()"> 電池健康度 80% 以下 (-1000)</label>
+            <label class="opt-item"><input type="checkbox" id="frame_small" onchange="calculatePrice()"> 邊框細微刮傷 (-800)</label>
+            <label class="opt-item"><input type="checkbox" id="frame_big" onchange="calculatePrice()"> 邊框嚴重撞傷 (依含框扣除)</label>
+            <label class="opt-item"><input type="checkbox" class="fixed" value="500" onchange="calculatePrice()"> 相機入塵/黑點 (-500)</label>
+        </div>
+    </div>
+
+    <div class="result-box">
+        <div style="font-size: 16px; font-weight: bold;">預估最高收購報價</div>
+        <div class="price" id="totalPrice">$0</div>
+        <div class="notice">
+            • <b>價格標準：</b> 依 2026 最新回收單補齊 128G/256G 各容量報價。<br>
+            • <b>扣款細則：</b> 電池 80% 以下扣 1000；液晶與框傷大損依型號維修成本計算[span_0](start_span)[span_0](end_span)。<br>
+            ※ 實際報價以 <b>新北蘆洲</b> 現場機況測試為準。
+        </div>
+    </div>
+
+    <div class="footer">店長：小穎</div>
+</div>
+
+<script>
+    function calculatePrice() {
+        const modelSelect = document.getElementById('model');
+        const basePrice = parseInt(modelSelect.value);
+        if (basePrice === 0) { document.getElementById('totalPrice').innerText = "$0"; return; }
+
+        const lcdDeduct = parseInt(modelSelect.options[modelSelect.selectedIndex].getAttribute('data-lcd')) || 0;
+        const frameDeduct = parseInt(modelSelect.options[modelSelect.selectedIndex].getAttribute('data-frame')) || 0;
+        let minus = 0;
+
+        if (document.getElementById('lcd_scratch').checked) minus += 1000;
+        if (document.getElementById('lcd_broken').checked) minus += lcdDeduct;
+        if (document.getElementById('bat_low').checked) minus += 1000;
+        if (document.getElementById('frame_small').checked) minus += 800;
+        if (document.getElementById('frame_big').checked) minus += frameDeduct;
+
+        const fixedChecks = document.querySelectorAll('.fixed:checked');
+        fixedChecks.forEach(item => { minus += parseInt(item.value); });
+
+        let final = basePrice - minus;
+        document.getElementById('totalPrice').innerText = "$" + (final < 0 ? 0 : final).toLocaleString();
+    }
+</script>
+
+</body>
+</html>
